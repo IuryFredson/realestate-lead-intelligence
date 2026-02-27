@@ -1,0 +1,19 @@
+services:
+  api:
+    build: .
+    environment:
+      APP_ENV: local
+      APP_LOG_LEVEL: INFO
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://localhost:8000/health').read()",
+        ]
+      interval: 10s
+      timeout: 3s
+      retries: 10
